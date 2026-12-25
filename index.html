@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>שביל הברקים ⚡</title>
+<meta name="theme-color" content="#7ec850">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#bfe8ff 0%,#e8f9d8 45%,#fff6d9 100%);color:#274018;min-height:100dvh;padding:10px 10px 92px}
+.wrap{max-width:560px;margin:0 auto}
+h1{margin:2px 0 0;font-size:clamp(28px,8vw,40px);text-align:center;color:#2e6b1e;text-shadow:0 2px 0 #fff}
+.sub{text-align:center;margin:2px 0 10px;font-weight:600;color:#4a6b35}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.pill{background:#ffffffd9;border:2px solid #b7df9a;border-radius:16px;padding:7px 4px;text-align:center;box-shadow:0 3px 0 #9ccb7d}
+.pill .v{font-size:20px;font-weight:800;line-height:1.1}
+.pill .l{font-size:12px;color:#5b7a45;font-weight:700}
+.card{background:#ffffffd9;border:2px solid #b7df9a;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(60,110,40,.18)}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer;border:none}
+.bigbtn{display:block;width:100%;padding:15px;border-radius:18px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(180deg,#ffb340,#ff8a1e);box-shadow:0 5px 0 #d96f08;margin-top:10px}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d96f08}
+.bigbtn.green{background:linear-gradient(180deg,#7ed957,#4caf2e);box-shadow:0 5px 0 #357a1e}
+.bigbtn:disabled{filter:grayscale(.7);opacity:.6}
+.msg{min-height:26px;text-align:center;font-weight:800;font-size:17px;margin:8px 0;color:#2e6b1e}
+#pathScroll{max-height:58dvh;overflow-y:auto;border-radius:18px;background:linear-gradient(180deg,#a8dd7e,#cdeea6 60%,#e9f7c9);border:2px solid #8fce62;position:relative;padding:18px 8px}
+#pathInner{position:relative}
+#trailSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.station{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff8e1;border:3px solid #e8c96a;font-size:28px;z-index:2;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.station .num{font-size:11px;font-weight:800;color:#8a6d1f;line-height:1}
+.station.done{background:#d9f2c2;border-color:#7ec850}
+.station.current{background:#fff;border-color:#ff8a1e;transform:scale(1.18);z-index:3;animation:bob 1s ease-in-out infinite alternate}
+.station.next{animation:pulse 1s ease-in-out infinite alternate}
+.station.mine{background:#5a5a5a;border-color:#333}
+.station.gate{background:#ffe3ec;border-color:#e56b9f}
+@keyframes bob{from{margin-top:-34px}to{margin-top:-27px}}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(255,180,0,.7)}to{box-shadow:0 0 0 14px rgba(255,180,0,0)}}
+#farmer{position:absolute;font-size:40px;z-index:4;pointer-events:none;transform:translate(-50%,-115%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.boltFx{position:absolute;font-size:74px;z-index:6;pointer-events:none;animation:bolt .8s ease-out forwards;text-shadow:0 0 22px #ffe600}
+@keyframes bolt{0%{opacity:0;transform:translate(-50%,-160%) scale(.4) rotate(-14deg)}25%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(6deg)}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
+.boomFx{position:absolute;font-size:64px;z-index:6;pointer-events:none;animation:boom .8s ease-out forwards}
+@keyframes boom{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-60%) scale(1.7)}}
+.floatTxt{position:absolute;z-index:7;font-weight:900;font-size:21px;color:#e07b00;pointer-events:none;animation:floatUp 1.4s ease-out forwards;text-shadow:0 2px 0 #fff;white-space:nowrap;transform:translate(-50%,-50%)}
+@keyframes floatUp{to{opacity:0;transform:translate(-50%,-220%)}}
+.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:700;color:#4a6b35;margin-top:8px}
+.candyHud{display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
+.bar{height:14px;background:#e3e3e3;border-radius:99px;overflow:hidden;margin-bottom:10px;border:1px solid #ccc}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,#ffcf3f,#ff8a1e);transition:width .4s}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#7a4a9e;padding:8px;border-radius:18px;touch-action:none;box-shadow:inset 0 0 0 3px #5f3780;direction:ltr}
+.cell{aspect-ratio:1;border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,7.2vw,34px);background:#ffffff2b;user-select:none;transition:transform .15s,opacity .25s}
+.cell.sel{outline:3px solid #ffe600;transform:scale(1.12);background:#ffffff55}
+.cell.pop{opacity:0;transform:scale(1.6) rotate(20deg)}
+nav{position:fixed;bottom:0;right:0;left:0;background:#ffffffee;border-top:2px solid #b7df9a;display:flex;gap:8px;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;padding:13px;border-radius:16px;font-size:18px;font-weight:800;background:#eef7e2;color:#3c6428}
+nav button.on{background:linear-gradient(180deg,#7ed957,#4caf2e);color:#fff;box-shadow:0 4px 0 #357a1e}
+#installBtn{width:100%;margin-top:10px;padding:12px;border-radius:16px;font-size:16px;font-weight:800;background:#fff;color:#2e6b1e;border:2px dashed #7ec850}
+.modal{position:fixed;inset:0;background:rgba(30,50,20,.55);display:flex;align-items:center;justify-content:center;z-index:30;padding:18px}
+.modal .box{background:#fff;border-radius:24px;padding:24px;text-align:center;max-width:400px;width:100%}
+.modal .big{font-size:58px}.modal h2{margin:6px 0}
+.how{font-size:14px;line-height:1.65;color:#405c2e;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⚡ שביל הברקים 🌻</h1>
+<p class="sub">שחקו קנדי, הרוויחו ברקים, פוצצו מוקשים והתקדמו למתנות!</p>
+<div class="hud">
+<div class="pill"><div class="v" id="hudCoins">0</div><div class="l">🪙 מטבעות</div></div>
+<div class="pill"><div class="v" id="hudBolts">0</div><div class="l">⚡ ברקים</div></div>
+<div class="pill"><div class="v" id="hudLives">5</div><div class="l">❤️ חיים</div></div>
+<div class="pill"><div class="v" id="hudStation">1</div><div class="l">📍 תחנה</div></div>
+</div>
+
+<section id="screenPath" class="card">
+<div id="pathScroll"><div id="pathInner"></div></div>
+<div class="legend"><span>🎁 מתנה</span><span>💣 מוקש — צריך ברק</span><span>🚪 שער — 2 ברקים</span><span>🪙 מטבעות</span></div>
+<div class="msg" id="pathMsg"></div>
+<button class="bigbtn" id="advanceBtn">התקדם לתחנה הבאה ➜</button>
+<button class="bigbtn green hidden" id="goCandyBtn">אין מספיק ברקים — לשחק קנדי 🍬</button>
+<p class="how"><b>איך משחקים?</b> החקלאי הולך בשביל. מוקש חוסם את הדרך? לחצו עליו וברק יפוצץ אותו.
+אין ברקים? שחקו קנדי־קראש: חברו 3 ממתקים זהים, הגיעו ליעד לפני שנגמרים המהלכים, וקבלו ברקים לפי הביצועים.
+בכל תחנה מחכה מתנה!</p>
+</section>
+
+<section id="screenCandy" class="card hidden">
+<div class="candyHud"><span>🍬 שלב <span id="cLevel">1</span></span><span>⭐ <span id="cScore">0</span> / <span id="cTarget">900</span></span><span>👆 מהלכים: <span id="cMoves">22</span></span></div>
+<div class="bar"><div id="cBar"></div></div>
+<div id="board"></div>
+<div class="msg" id="candyMsg">החליפו שני ממתקים סמוכים כדי לחבר 3 זהים</div>
+<button class="bigbtn green" id="startCandyBtn">התחל משחק (❤️ 1)</button>
+</section>
+
+<button id="installBtn" class="hidden">📲 התקן את המשחק במכשיר</button>
+</div>
+
+<nav>
+<button id="navPath" class="on">🗺️ המסלול</button>
+<button id="navCandy">🍬 קנדי ברקים</button>
+</nav>
+
+<div class="modal hidden" id="modal"><div class="box">
+<div class="big" id="modalEmoji">🎁</div><h2 id="modalTitle"></h2><p id="modalText"></p>
+<button class="bigbtn green" id="modalBtn">מעולה!</button>
+</div></div>
+
+<script>
+"use strict";
+const SAVE_KEY="lightning-path-v1";
+const MAX_LIVES=5, LIFE_MS=60*1000;
+let S=load()||{coins:50,bolts:2,lives:MAX_LIVES,lastLife:Date.now(),pos:0,candyLevel:1};
+function load(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function regenLives(){
+  if(S.lives>=MAX_LIVES){S.lastLife=Date.now();return}
+  const gained=Math.floor((Date.now()-S.lastLife)/LIFE_MS);
+  if(gained>0){S.lives=Math.min(MAX_LIVES,S.lives+gained);S.lastLife+=gained*LIFE_MS;save()}
+}
+setInterval(()=>{regenLives();hud()},10000);
+
+const STATIONS=[];
+(function buildPath(){
+  STATIONS.push({type:"start",icon:"🏠"});
+  const pattern=[
+    {type:"coins",icon:"🪙",coins:30},
+    {type:"gift",icon:"🎁"},
+    {type:"mine",icon:"💣",cost:1,coins:40},
+    {type:"coins",icon:"🪙",coins:40},
+    {type:"gift",icon:"🎁"},
+    {type:"mine",icon:"💣",cost:1,bolts:1},
+    {type:"bolts",icon:"⚡",bolts:1},
+    {type:"gift",icon:"🎁"},
+    {type:"mine",icon:"💣",cost:1,coins:60},
+    {type:"gate",icon:"🚪",cost:2,coins:100}
+  ];
+  for(let round=0;round<4;round++)for(const p of pattern){
+    const s=Object.assign({},p); if(s.coins)s.coins+=round*20; STATIONS.push(s);
+  }
+  STATIONS.push({type:"gift",icon:"🏆",coins:300,bolts:3,final:true});
+})();
+const ROW_H=118;
+function stationXY(i){
+  const perRow=4,row=Math.floor(i/perRow),col=i%perRow;
+  const xCol=(row%2===0)?col:(perRow-1-col);
+  return {x:14+xCol*24,y:70+row*ROW_H};
+}
+const pathInner=document.getElementById("pathInner");
+const pathScroll=document.getElementById("pathScroll");
+let stationEls=[];
+function renderPath(){
+  const rows=Math.ceil(STATIONS.length/4), H=rows*ROW_H+70;
+  pathInner.style.height=H+"px"; pathInner.innerHTML="";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.id="trailSvg";svg.setAttribute("viewBox","0 0 100 "+H);svg.setAttribute("preserveAspectRatio","none");
+  let d=""; STATIONS.forEach((s,i)=>{const p=stationXY(i);d+=(i?" L":"M")+p.x+" "+p.y});
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d",d);path.setAttribute("fill","none");path.setAttribute("stroke","#e8d9a8");
+  path.setAttribute("stroke-width","7");path.setAttribute("stroke-linecap","round");
+  path.setAttribute("stroke-dasharray","0.1 10");path.setAttribute("vector-effect","non-scaling-stroke");
+  svg.appendChild(path);pathInner.appendChild(svg);
+  stationEls=STATIONS.map((s,i)=>{
+    const p=stationXY(i),el=document.createElement("button");
+    el.className="station"+(i<S.pos?" done":i===S.pos?" current":i===S.pos+1?" next":"")
+      +((s.type==="mine"&&i>S.pos)?" mine":"")+((s.type==="gate"&&i>S.pos)?" gate":"");
+    el.style.left=p.x+"%";el.style.top=p.y+"px";
+    el.innerHTML=(i<S.pos?"✅":s.icon)+'<span class="num">'+(i+1)+"</span>";
+    el.onclick=()=>{if(i===S.pos+1)tryAdvance()};
+    pathInner.appendChild(el);return el;
+  });
+  const f=document.createElement("div");f.id="farmer";f.textContent="🧑‍🌾";
+  const p=stationXY(S.pos);f.style.left=p.x+"%";f.style.top=p.y+"px";pathInner.appendChild(f);
+  updateAdvanceBtn();
+  const cur=stationEls[S.pos];
+  if(cur)pathScroll.scrollTop=Math.max(0,cur.offsetTop-pathScroll.clientHeight/2);
+}
+function nextStation(){return STATIONS[S.pos+1]}
+function updateAdvanceBtn(){
+  const btn=document.getElementById("advanceBtn"),go=document.getElementById("goCandyBtn"),n=nextStation();
+  if(!btn)return;
+  if(!n){btn.textContent="🏆 הגעתם לסוף השביל!";btn.disabled=true;go.classList.add("hidden");return}
+  btn.disabled=false;const cost=n.cost||0;
+  if(cost>0){
+    btn.textContent=(n.type==="gate"?"🚪 פתחו את השער":"💣 פוצצו את המוקש")+" — ⚡×"+cost;
+    go.classList.toggle("hidden",S.bolts>=cost);
+  }else{btn.textContent="התקדם לתחנה הבאה ➜";go.classList.add("hidden")}
+}
+function fx(cls,text,x,y){
+  const el=document.createElement("div");el.className=cls;el.textContent=text;
+  el.style.left=x+"%";el.style.top=y+"px";pathInner.appendChild(el);
+  setTimeout(()=>el.remove(),1500);
+}
+let advancing=false;
+function tryAdvance(){
+  if(advancing)return;
+  const n=nextStation();if(!n)return;
+  const cost=n.cost||0,msg=document.getElementById("pathMsg");
+  if(S.bolts<cost){
+    msg.textContent="אין מספיק ברקים! שחקו קנדי כדי להרוויח ⚡";
+    if(navigator.vibrate)navigator.vibrate(80);return;
+  }
+  advancing=true;
+  const target=stationXY(S.pos+1);
+  const finish=()=>{
+    S.bolts-=cost;S.pos++;
+    const rewards=[];let coins=n.coins||0,bolts=n.bolts||0;
+    if(n.type==="gift"&&!n.final){
+      const r=Math.random();
+      if(r<0.45)coins+=40+Math.floor(Math.random()*5)*10;
+      else if(r<0.75)bolts+=1;
+      else if(r<0.9){S.lives=Math.min(MAX_LIVES,S.lives+1);rewards.push("❤️ +1")}
+      else coins+=100;
+    }
+    if(coins){S.coins+=coins;rewards.push("🪙 +"+coins)}
+    if(bolts){S.bolts+=bolts;rewards.push("⚡ +"+bolts)}
+    save();hud();renderPath();
+    if(rewards.length)fx("floatTxt",rewards.join("  "),target.x,target.y-40);
+    msg.textContent=rewards.length?("קיבלתם: "+rewards.join(" · ")):"התקדמתם!";
+    if(n.final)showModal("🏆","כל הכבוד!","סיימתם את כל השביל וקיבלתם את הגביע!");
+    advancing=false;
+  };
+  if(cost>0){
+    fx("boltFx","⚡",target.x,target.y);
+    if(navigator.vibrate)navigator.vibrate([60,40,120]);
+    setTimeout(()=>{fx("boomFx","💥",target.x,target.y);setTimeout(finish,450)},550);
+  }else finish();
+}
+document.getElementById("advanceBtn").onclick=tryAdvance;
+
+/* Candy */
+const CANDIES=["🍓","🍋","🍇","🍊","🫐","🍏"],N=8;
+let board=[],selected=null,busy=false,playing=false,score=0,moves=0,target=900;
+const boardEl=document.getElementById("board");
+function rndCandy(){return Math.floor(Math.random()*CANDIES.length)}
+function levelParams(l){return{target:900+(l-1)*650,moves:Math.max(16,24-Math.floor(l/2))}}
+function findMatches(b){
+  const hit=new Set();
+  for(let r=0;r<N;r++)for(let c=0;c<N-2;c++){
+    const v=b[r][c];if(v<0)continue;
+    if(b[r][c+1]===v&&b[r][c+2]===v){hit.add(r+","+c);hit.add(r+","+(c+1));hit.add(r+","+(c+2));
+      let k=c+3;while(k<N&&b[r][k]===v){hit.add(r+","+k);k++}}
+  }
+  for(let c=0;c<N;c++)for(let r=0;r<N-2;r++){
+    const v=b[r][c];if(v<0)continue;
+    if(b[r+1][c]===v&&b[r+2][c]===v){hit.add(r+","+c);hit.add((r+1)+","+c);hit.add((r+2)+","+c);
+      let k=r+3;while(k<N&&b[k][c]===v){hit.add(k+","+c);k++}}
+  }
+  return hit;
+}
+function hasMove(b){
+  const dirs=[[0,1],[1,0]];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const d of dirs){
+    const r2=r+d[0],c2=c+d[1];if(r2>=N||c2>=N)continue;
+    const t=b[r][c];b[r][c]=b[r2][c2];b[r2][c2]=t;
+    const ok=findMatches(b).size>0;
+    const t2=b[r][c];b[r][c]=b[r2][c2];b[r2][c2]=t2;
+    if(ok)return true;
+  }
+  return false;
+}
+function newBoard(){
+  do{board=Array.from({length:N},()=>Array.from({length:N},rndCandy))}
+  while(findMatches(board).size>0||!hasMove(board));
+}
+function drawBoard(popSet){
+  boardEl.innerHTML="";
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const el=document.createElement("div");
+    el.className="cell"+(selected&&selected.r===r&&selected.c===c?" sel":"")
+      +(popSet&&popSet.has(r+","+c)?" pop":"");
+    el.textContent=board[r][c]>=0?CANDIES[board[r][c]]:"";
+    el.dataset.r=r;el.dataset.c=c;boardEl.appendChild(el);
+  }
+}
+function candyHud(){
+  document.getElementById("cLevel").textContent=S.candyLevel;
+  document.getElementById("cScore").textContent=score;
+  document.getElementById("cTarget").textContent=target;
+  document.getElementById("cMoves").textContent=moves;
+  document.getElementById("cBar").style.width=Math.min(100,score/target*100)+"%";
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function resolveBoard(){
+  let combo=0;
+  while(true){
+    const hit=findMatches(board);if(!hit.size)break;
+    combo++;score+=hit.size*30*combo;if(hit.size>=5)score+=150;
+    drawBoard(hit);candyHud();
+    if(combo>1)document.getElementById("candyMsg").textContent="קומבו ×"+combo+"! 🔥";
+    await wait(320);
+    hit.forEach(k=>{const p=k.split(",");board[+p[0]][+p[1]]=-1});
+    for(let c=0;c<N;c++){
+      const col=[];for(let r=N-1;r>=0;r--)if(board[r][c]>=0)col.push(board[r][c]);
+      for(let r=N-1;r>=0;r--)board[r][c]=col.length?col.shift():rndCandy();
+    }
+    drawBoard();candyHud();await wait(260);
+  }
+  if(!hasMove(board)){newBoard();drawBoard();
+    document.getElementById("candyMsg").textContent="אין מהלכים — הלוח עורבב 🔀"}
+}
+async function trySwap(a,b){
+  if(busy||!playing)return;
+  if(Math.abs(a.r-b.r)+Math.abs(a.c-b.c)!==1)return;
+  busy=true;selected=null;
+  let t=board[a.r][a.c];board[a.r][a.c]=board[b.r][b.c];board[b.r][b.c]=t;
+  drawBoard();await wait(180);
+  if(findMatches(board).size===0){
+    t=board[a.r][a.c];board[a.r][a.c]=board[b.r][b.c];board[b.r][b.c]=t;
+    drawBoard();document.getElementById("candyMsg").textContent="אין חיבור של 3 — נסו אחרת";
+    busy=false;return;
+  }
+  moves--;candyHud();
+  await resolveBoard();busy=false;
+  if(score>=target)endCandy(true);else if(moves<=0)endCandy(false);
+}
+function endCandy(won){
+  playing=false;
+  const btn=document.getElementById("startCandyBtn");btn.disabled=false;
+  if(won){
+    const bolts=score>=target*1.5?3:score>=target*1.2?2:1;
+    const coins=30+bolts*10;
+    S.bolts+=bolts;S.coins+=coins;S.candyLevel++;save();hud();
+    btn.textContent="שלב הבא (❤️ 1)";
+    showModal("⚡","ניצחתם!","קיבלתם ⚡×"+bolts+" ברקים ו־🪙×"+coins+" מטבעות. חזרו למסלול ופוצצו מוקשים!");
+  }else{
+    btn.textContent="נסו שוב (❤️ 1)";
+    showModal("🍬","נגמרו המהלכים","הגעתם ל־"+score+" מתוך "+target+". נסו שוב!");
+  }
+}
+document.getElementById("startCandyBtn").onclick=()=>{
+  regenLives();
+  if(S.lives<=0){document.getElementById("candyMsg").textContent="אין חיים! חיים מתמלאים עם הזמן ❤️";return}
+  S.lives--;S.lastLife=Date.now();save();hud();
+  const p=levelParams(S.candyLevel);
+  target=p.target;moves=p.moves;score=0;selected=null;playing=true;busy=false;
+  newBoard();drawBoard();candyHud();
+  document.getElementById("candyMsg").textContent="חברו 3 ממתקים זהים!";
+  document.getElementById("startCandyBtn").disabled=true;
+};
+let touchStart=null;
+boardEl.addEventListener("pointerdown",e=>{
+  const cell=e.target.closest(".cell");if(!cell)return;
+  touchStart={r:+cell.dataset.r,c:+cell.dataset.c,x:e.clientX,y:e.clientY};
+});
+boardEl.addEventListener("pointerup",e=>{
+  if(!touchStart)return;
+  const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;
+  const a={r:touchStart.r,c:touchStart.c};touchStart=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>24){
+    const b=Math.abs(dx)>Math.abs(dy)?{r:a.r,c:a.c+(dx>0?1:-1)}:{r:a.r+(dy>0?1:-1),c:a.c};
+    if(b.r>=0&&b.r<N&&b.c>=0&&b.c<N)trySwap(a,b);
+    return;
+  }
+  if(selected&&(Math.abs(selected.r-a.r)+Math.abs(selected.c-a.c)===1)){trySwap(selected,a);return}
+  selected=a;drawBoard();
+});
+
+function show(screen){
+  document.getElementById("screenPath").classList.toggle("hidden",screen!=="path");
+  document.getElementById("screenCandy").classList.toggle("hidden",screen!=="candy");
+  document.getElementById("navPath").classList.toggle("on",screen==="path");
+  document.getElementById("navCandy").classList.toggle("on",screen==="candy");
+  if(screen==="path")renderPath();
+}
+document.getElementById("navPath").onclick=()=>show("path");
+document.getElementById("navCandy").onclick=()=>show("candy");
+document.getElementById("goCandyBtn").onclick=()=>show("candy");
+function showModal(emoji,title,text){
+  document.getElementById("modalEmoji").textContent=emoji;
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modal").classList.remove("hidden");
+}
+document.getElementById("modalBtn").onclick=()=>{
+  document.getElementById("modal").classList.add("hidden");show("path");
+};
+function hud(){
+  document.getElementById("hudCoins").textContent=S.coins;
+  document.getElementById("hudBolts").textContent=S.bolts;
+  document.getElementById("hudLives").textContent=S.lives;
+  document.getElementById("hudStation").textContent=(S.pos+1)+"/"+STATIONS.length;
+  updateAdvanceBtn();
+}
+regenLives();newBoard();drawBoard();
+const p0=levelParams(S.candyLevel);target=p0.target;moves=p0.moves;candyHud();
+hud();renderPath();
+
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById("installBtn").classList.remove("hidden");
+});
+document.getElementById("installBtn").onclick=async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();await deferredPrompt.userChoice;
+  deferredPrompt=null;document.getElementById("installBtn").classList.add("hidden");
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
