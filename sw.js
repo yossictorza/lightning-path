@@ -1,11 +1,11 @@
-const CACHE = "lightning-path-v10";
+const CACHE = "lightning-path-v11";
 const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
   "icon-maskable-512.png", "assets/map-iso.webp", "assets/explorer.webp",
   "assets/obs-bush.webp", "assets/obs-rock.webp", "assets/obs-log.webp",
   "assets/obs-fence.webp", "assets/obs-pine.webp", "assets/obs-chest.webp",
   "assets/obs-dynamite.webp", "assets/obs-energybush.webp",
-  "assets/candy2-0.webp", "assets/candy2-1.webp", "assets/candy2-2.webp",
-  "assets/candy2-3.webp", "assets/candy2-4.webp", "assets/candy2-5.webp"];
+  "assets/candy3-0.webp", "assets/candy3-1.webp", "assets/candy3-2.webp",
+  "assets/candy3-3.webp", "assets/candy3-4.webp", "assets/candy3-5.webp"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

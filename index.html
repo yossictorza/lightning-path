@@ -77,12 +77,12 @@ radial-gradient(ellipse 70% 60% at 50% 55%,rgba(240,247,255,.92) 60%,transparent
 /* candy */
 #candyScreen{position:absolute;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;padding:58px 6px 88px;
 background:
- radial-gradient(circle at 12% 18%,rgba(255,255,255,.55) 0 34px,transparent 36px),
- radial-gradient(circle at 88% 12%,rgba(255,255,255,.45) 0 26px,transparent 28px),
- radial-gradient(circle at 82% 78%,rgba(255,255,255,.35) 0 44px,transparent 46px),
- radial-gradient(circle at 8% 84%,rgba(255,255,255,.35) 0 30px,transparent 32px),
- radial-gradient(ellipse at 50% -10%,#fff3b0 0%,transparent 55%),
- linear-gradient(180deg,#37b6ff 0%,#7fe0ff 34%,#b6f09a 72%,#63c74d 100%)}
+ radial-gradient(circle at 10% 14%,rgba(255,255,255,.75) 0 30px,rgba(255,105,180,.55) 31px 44px,transparent 46px),
+ radial-gradient(circle at 90% 10%,rgba(255,255,255,.7) 0 22px,rgba(80,200,255,.55) 23px 34px,transparent 36px),
+ radial-gradient(circle at 86% 82%,rgba(255,255,255,.6) 0 38px,rgba(255,190,40,.5) 39px 54px,transparent 56px),
+ radial-gradient(circle at 6% 86%,rgba(255,255,255,.55) 0 26px,rgba(150,90,255,.5) 27px 40px,transparent 42px),
+ radial-gradient(circle at 50% -8%,#fff0f7 0%,transparent 55%),
+ linear-gradient(180deg,#ff8fc7 0%,#ff6fb5 30%,#c86bff 68%,#7b4bd6 100%)}
 #candyScreen.open{display:flex}
 #candyHead{width:min(98vw,560px);background:linear-gradient(#fffdf4,#ffe9b8);border:4px solid #b97a2e;border-radius:24px;padding:10px 14px;box-shadow:0 8px 0 rgba(120,70,0,.35),0 14px 28px rgba(0,60,0,.3);color:#6b3d00}
 #candyTitle{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:19px;gap:8px}
@@ -94,32 +94,49 @@ background:
 .goal{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #ecd9a8;border-radius:99px;padding:4px 14px 4px 7px;font-weight:900;font-size:17px;box-shadow:0 3px 0 #d9bd7a}
 .goal img{width:36px;height:36px;object-fit:contain}
 .goal.done{background:#d8f7c0;border-color:#7ac74f}
-#boardWrap{position:relative;margin-top:14px;background:linear-gradient(160deg,rgba(90,40,160,.88),rgba(48,18,105,.92));border:5px solid #ffffffdd;border-radius:30px;padding:10px;box-shadow:0 10px 0 rgba(40,10,90,.5),0 24px 44px rgba(40,10,90,.5);touch-action:none}
+#boardWrap{position:relative;margin-top:14px;background:linear-gradient(160deg,rgba(120,20,90,.55),rgba(70,10,110,.62));backdrop-filter:blur(3px);border:5px solid #ffffffdd;border-radius:30px;padding:10px;box-shadow:0 10px 0 rgba(40,10,90,.5),0 24px 44px rgba(40,10,90,.5);touch-action:none}
 #board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:min(94vw,540px,calc(100dvh - 330px));min-width:300px;touch-action:none}
-.cell{aspect-ratio:1;border-radius:30%;background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.16));box-shadow:inset 0 3px 6px rgba(255,255,255,.6),inset 0 -5px 8px rgba(30,5,70,.35);position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:visible}
-.cell:nth-child(odd){background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+.cell{aspect-ratio:1;border-radius:26%;background:rgba(255,255,255,.20);box-shadow:inset 0 2px 5px rgba(255,255,255,.45),inset 0 -4px 7px rgba(60,0,60,.25);position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:visible}
+.cell:nth-child(odd){background:rgba(255,255,255,.10)}
 .cell.hole{background:transparent;box-shadow:none}
 .cell.grass{background:linear-gradient(#7ee04e,#37941c);box-shadow:inset 0 3px 6px #c8ffb0,inset 0 -5px 8px rgba(0,60,0,.4)}
-.cell img.candy{width:104%;height:104%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45));transition:transform .15s ease}
+.cell img.candy{width:108%;height:108%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45));transition:transform .12s ease}
 .cell.sel{outline:5px solid #fff;z-index:3;background:rgba(255,255,255,.65)}
 .cell.sel img.candy{animation:wiggle .3s infinite alternate}
 @keyframes wiggle{from{transform:scale(1.12) rotate(-4deg)}to{transform:scale(1.2) rotate(4deg)}}
 .cell.hint img.candy{animation:hintPulse .45s infinite alternate}
 @keyframes hintPulse{from{transform:scale(1)}to{transform:scale(1.18)}}
-.cell.pop img.candy{animation:pop .3s forwards}
+.cell.pop img.candy{animation:pop .24s forwards}
 @keyframes pop{35%{transform:scale(1.45) rotate(10deg)}to{transform:scale(0) rotate(-16deg);opacity:0}}
-.cell.drop img.candy{animation:dropIn .38s cubic-bezier(.2,1.6,.4,1)}
+.cell.drop img.candy{animation:dropIn .3s cubic-bezier(.2,1.6,.4,1)}
 @keyframes dropIn{0%{transform:translateY(-160%)}60%{transform:translateY(8%) scale(1.05,.92)}100%{transform:translateY(0)}}
-.spark{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:6;animation:sparkFly .55s ease-out forwards}
-@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
-#comboText{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:8;pointer-events:none;font-size:52px;font-weight:900;color:#fff;text-shadow:0 4px 0 #e63b8f,0 8px 22px rgba(0,0,0,.5);animation:comboZoom .8s ease forwards}
+.spark{position:absolute;width:12px;height:5px;border-radius:99px;pointer-events:none;z-index:6;animation:sparkFly .5s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.3);opacity:0}}
+#comboText{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:8;pointer-events:none;font-size:64px;letter-spacing:1px;font-weight:900;color:#fff;text-shadow:0 4px 0 #e63b8f,0 8px 22px rgba(0,0,0,.5);animation:comboZoom .8s ease forwards}
 @keyframes comboZoom{0%{transform:scale(.3) rotate(-8deg);opacity:0}35%{transform:scale(1.15) rotate(2deg);opacity:1}70%{transform:scale(1)}100%{transform:scale(1.05) translateY(-26px);opacity:0}}
-.boosterTag{position:absolute;inset:auto -4px -4px auto;background:#fff;border:3px solid #ffb400;border-radius:50%;width:58%;height:58%;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 4px 8px rgba(0,0,0,.4);animation:bob2 .6s infinite alternate}
-@keyframes bob2{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.boosterTag svg{width:84%;height:84%}
+.stripes{position:absolute;inset:4%;border-radius:50%;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:.95;animation:stripeGlow .5s infinite alternate}
+.stripesH{background:repeating-linear-gradient(0deg,transparent 0 22%,rgba(255,255,255,.95) 22% 38%,transparent 38% 58%)}
+.stripesV{background:repeating-linear-gradient(90deg,transparent 0 22%,rgba(255,255,255,.95) 22% 38%,transparent 38% 58%)}
+@keyframes stripeGlow{from{filter:brightness(1)}to{filter:brightness(1.5) drop-shadow(0 0 7px #fff)}}
+.wrappedFx{position:absolute;inset:-3%;border-radius:24%;pointer-events:none;z-index:2;border:3px solid rgba(255,255,255,.9);
+background:linear-gradient(135deg,rgba(255,255,255,.55) 0 18%,transparent 32%),linear-gradient(315deg,rgba(255,255,255,.45) 0 14%,transparent 30%),repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 13px);
+box-shadow:inset 0 0 14px rgba(255,255,255,.75),0 0 12px rgba(255,255,255,.65);animation:wrappedPulse .45s infinite alternate}
+.wrappedFx:before,.wrappedFx:after{content:'';position:absolute;top:-14%;width:34%;height:26%;background:rgba(255,255,255,.75);border:2px solid rgba(255,255,255,.95)}
+.wrappedFx:before{left:8%;border-radius:80% 10% 80% 10%;transform:rotate(-24deg)}
+.wrappedFx:after{right:8%;border-radius:10% 80% 10% 80%;transform:rotate(24deg)}
+@keyframes wrappedPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+.chocoBall{width:96%;height:96%;border-radius:50%;pointer-events:none;position:relative;
+background:
+ radial-gradient(circle at 28% 24%,#ff5f6d 0 5%,transparent 6%),radial-gradient(circle at 66% 18%,#ffd23e 0 5%,transparent 6%),
+ radial-gradient(circle at 82% 44%,#4fc3f7 0 5%,transparent 6%),radial-gradient(circle at 40% 52%,#8be04e 0 5%,transparent 6%),
+ radial-gradient(circle at 62% 72%,#ff7ab8 0 5%,transparent 6%),radial-gradient(circle at 24% 78%,#fff 0 5%,transparent 6%),
+ radial-gradient(circle at 50% 38%,#ff9d00 0 4%,transparent 5%),radial-gradient(circle at 78% 82%,#c86bff 0 4%,transparent 5%),
+ radial-gradient(circle at 34% 30%,#8a5a33,#4a2a12 68%,#2e1808);
+box-shadow:inset -8px -10px 16px rgba(0,0,0,.55),inset 6px 8px 14px rgba(255,255,255,.28),0 6px 8px rgba(0,0,0,.45);animation:bob2 .55s infinite alternate}
+@keyframes bob2{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.04)}}
 .crate{position:absolute;inset:3%;background:repeating-linear-gradient(45deg,#d99a4e 0 10px,#b97a2e 10px 20px);border:4px solid #6f4212;border-radius:16%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-shadow:0 2px 3px #000;pointer-events:none;box-shadow:inset 0 4px 8px rgba(255,255,255,.5)}
 .ice{position:absolute;inset:1%;background:linear-gradient(150deg,rgba(220,250,255,.9),rgba(140,220,255,.55));border:3px solid #fff;border-radius:24%;pointer-events:none;box-shadow:inset 0 4px 10px #fff}
-#boosterGuide{width:min(98vw,560px);margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#boosterGuide{width:min(98vw,560px);margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .guideItem{background:#ffffffee;border:3px solid #ecd9a8;border-radius:16px;padding:7px 2px;text-align:center;font-size:12px;font-weight:900;color:#5a3a12;box-shadow:0 4px 0 rgba(120,70,0,.3)}
 .guideItem svg{width:30px;height:30px;display:block;margin:auto}
 .stars{display:flex;justify-content:center;gap:6px;margin:8px 0}
@@ -184,10 +201,9 @@ map:'<svg viewBox="0 0 24 24"><path d="M8 3 2 5v16l6-2 8 2 6-2V3l-6 2-8-2z" fill
 candy:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#ff5fa8" stroke="#c2186b" stroke-width="1.6"/><path d="M6 9 2 5v6zM18 9l4-4v6zM6 15l-4 4v-6zM18 15l4 4v-6z" fill="#ffb3d4" stroke="#c2186b"/></svg>',
 task:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#fff" stroke="#8a5a1d" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5L16 9" fill="none" stroke="#4da81f" stroke-width="2.4" stroke-linecap="round"/></svg>',
 dynamite:'<svg viewBox="0 0 24 24"><rect x="7" y="8" width="4" height="13" rx="2" fill="#e63b2e"/><rect x="13" y="8" width="4" height="13" rx="2" fill="#c62b1e"/><path d="M9 8c0-3 3-3 4-5M15 8c0-3 2-3 3-4" fill="none" stroke="#8a5a1d" stroke-width="1.7"/></svg>',
-rocket:'<svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11z" fill="#ff7043" stroke="#b23c17"/><circle cx="12" cy="9" r="2.4" fill="#b3e5fc"/><path d="M8 13l-3 5 4-1M16 13l3 5-4-1M10 18h4l-2 4z" fill="#ffd23e"/></svg>',
-bomb:'<svg viewBox="0 0 24 24"><circle cx="11" cy="14" r="8" fill="#37474f"/><path d="M15 7c1-3 4-3 5-5" fill="none" stroke="#8a5a1d" stroke-width="2"/><path d="M20 2l1 2M18 1v3M22 4h-3" stroke="#ffb400" stroke-width="1.8"/></svg>',
-heli:'<svg viewBox="0 0 24 24"><ellipse cx="11" cy="14" rx="7" ry="5.5" fill="#ffca28" stroke="#b97a2e"/><path d="M3 5h16M11 5v4M17 14l5-3v6z" stroke="#546e7a" stroke-width="2.2" fill="none"/><circle cx="9" cy="13" r="2.6" fill="#b3e5fc"/></svg>',
-rainbow:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7e57c2"/><path d="M4 9a10 10 0 0 1 16 0z" fill="#e63b4e"/><path d="M3.5 14a10 10 0 0 0 17 0z" fill="#29b6f6"/><circle cx="8.5" cy="8" r="1.6" fill="#fff"/><circle cx="15" cy="11" r="1.6" fill="#fff"/><circle cx="10" cy="16" r="1.6" fill="#fff"/></svg>',
+striped:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e63b4e"/><path d="M3 9h18M2.5 13h19M4 17h16" stroke="#fff" stroke-width="2.6"/></svg>',
+wrapped:'<svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="4" fill="#29b6f6" stroke="#fff" stroke-width="1.6"/><path d="M12 7 6 2l2 5M12 7l6-5-2 5" fill="#b3e5fc" stroke="#fff"/><path d="M7 10l10 7M17 10 7 17" stroke="#ffffffaa" stroke-width="1.6"/></svg>',
+choco:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#4a2a12"/><circle cx="8" cy="8" r="1.7" fill="#ff5f6d"/><circle cx="15" cy="7" r="1.7" fill="#ffd23e"/><circle cx="17" cy="14" r="1.7" fill="#4fc3f7"/><circle cx="9" cy="16" r="1.7" fill="#8be04e"/><circle cx="13" cy="12" r="1.7" fill="#ff7ab8"/></svg>',
 check:'<svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px"><path d="m4 13 5 5L20 7" fill="none" stroke="#4da81f" stroke-width="3.4" stroke-linecap="round"/></svg>'};
 
 /* ---------- state ---------- */
@@ -573,7 +589,7 @@ function hasMove(){
   }
   return false;
 }
-/* returns groups: {cells:[[r,c]..],booster:'rocketH'|'rocketV'|'bomb'|'heli'|'rainbow'|null,color} */
+/* returns groups: {cells:[[r,c]..],booster:'stripedH'|'stripedV'|'wrapped'|'choco'|null,color} */
 function findMatches(){
   const groups=[],used=new Set();
   const runs=[];
@@ -589,21 +605,11 @@ function findMatches(){
   merged.forEach(m=>{
     m.cells.forEach(([r,c])=>used.add(r+','+c));
     let booster=null;
-    if(m.cells.length>=5&&m.dirs.size===1)booster='rainbow';
-    else if(m.dirs.size>1)booster='bomb';
-    else if(m.cells.length===4)booster=m.dirs.has('h')?'rocketV':'rocketH';
+    if(m.cells.length>=5&&m.dirs.size===1)booster='choco';
+    else if(m.dirs.size>1)booster='wrapped';
+    else if(m.cells.length===4)booster=m.dirs.has('h')?'stripedV':'stripedH';
     groups.push({cells:m.cells,color:m.color,booster});
   });
-  /* 2x2 squares -> helicopter */
-  for(let r=0;r<7;r++)for(let c=0;c<7;c++){
-    const sq=[[r,c],[r+1,c],[r,c+1],[r+1,c+1]];
-    if(sq.some(([rr,cc])=>used.has(rr+','+cc)))continue;
-    const cells=sq.map(([rr,cc])=>board[rr][cc]);
-    if(cells.every(x=>x&&!x.crate&&!x.b)&&cells.every(x=>x.c===cells[0].c)){
-      sq.forEach(([rr,cc])=>used.add(rr+','+cc));
-      groups.push({cells:sq,color:cells[0].c,booster:'heli'});
-    }
-  }
   return groups;
 }
 function renderBoard(popSet,drop){
@@ -615,7 +621,7 @@ function renderBoard(popSet,drop){
     if(sel&&sel[0]===r&&sel[1]===c)d.classList.add('sel');
     if(popSet&&popSet.has(r+','+c)){d.classList.add('pop');
       const cols=['#ff5f6d','#ffd23e','#4fc3f7','#8be04e','#ff7ab8','#fff'];
-      for(let i=0;i<7;i++){const sp=document.createElement('span');sp.className='spark';
+      for(let i=0;i<10;i++){const sp=document.createElement('span');sp.className='spark';
         sp.style.background=cols[(r+c+i)%cols.length];sp.style.left='45%';sp.style.top='45%';
         const a=Math.random()*Math.PI*2,dist=34+Math.random()*38;
         sp.style.setProperty('--dx',Math.cos(a)*dist+'px');sp.style.setProperty('--dy',Math.sin(a)*dist+'px');
@@ -625,8 +631,13 @@ function renderBoard(popSet,drop){
     if(cell){
       if(cell.crate)d.innerHTML='<div class="crate">'+cell.crate+'</div>';
       else{
-        d.innerHTML='<img class="candy" src="assets/candy2-'+cell.c+'.webp" alt="">'+(cell.ice?'<div class="ice"></div>':'');
-        if(cell.b)d.innerHTML+='<div class="boosterTag">'+I[cell.b.startsWith('rocket')?'rocket':cell.b]+'</div>';
+        if(cell.b==='choco')d.innerHTML='<div class="chocoBall"></div>';
+        else{
+          d.innerHTML='<img class="candy" src="assets/candy3-'+cell.c+'.webp" alt="">'+(cell.ice?'<div class="ice"></div>':'');
+          if(cell.b==='stripedH')d.innerHTML+='<div class="stripes stripesH"></div>';
+          if(cell.b==='stripedV')d.innerHTML+='<div class="stripes stripesV"></div>';
+          if(cell.b==='wrapped')d.innerHTML+='<div class="wrappedFx"></div>';
+        }
       }
     }
     d.onclick=()=>{if(Date.now()<suppressClickUntil)return;tapCell(r,c);};
@@ -658,7 +669,7 @@ function renderBoard(popSet,drop){
   $('goals').innerHTML=goals.map(g=>{
     const done=g.got>=g.need;
     let icon='',label='';
-    if(g.type==='collect'){icon='<img src="assets/candy2-'+g.color+'.webp">';label='לאסוף';}
+    if(g.type==='collect'){icon='<img src="assets/candy3-'+g.color+'.webp">';label='לאסוף';}
     if(g.type==='grass'){icon='<span style="width:24px;height:24px;border-radius:6px;background:linear-gradient(#69c93e,#3f9620);display:block"></span>';label='דשא';}
     if(g.type==='crate'){icon='<span style="width:24px;height:24px;border-radius:6px;background:linear-gradient(#c98a45,#9a5f24);display:block"></span>';label='ארגזים';}
     if(g.type==='ice'){icon='<span style="width:24px;height:24px;border-radius:6px;background:#aee6ff;display:block"></span>';label='קרח';}
@@ -667,7 +678,7 @@ function renderBoard(popSet,drop){
   }).join('')+'<span class="goal">'+I.bolt.replace('<svg','<svg style="width:20px;height:20px"')+'פרס: '+DIFF[levelDiff].reward+' אנרגיה</span>';
 }
 $('boosterGuide').innerHTML=
- [['rocket','4 בקו = רקטה'],['bomb','L/T = דינמיט'],['heli','ריבוע = הליקופטר'],['rainbow','5 בקו = כדור קשת']]
+ [['striped','4 בקו = מפוספס'],['wrapped','L/T = עטוף, מתפוצץ פעמיים'],['choco','5 בקו = כדור שוקולד']]
  .map(([k,t])=>'<div class="guideItem">'+I[k]+t+'</div>').join('');
 
 function tapCell(r,c){
@@ -677,7 +688,7 @@ function tapCell(r,c){
     if(sel[0]===r&&sel[1]===c){sel=null;renderBoard();return;}
     if(Math.abs(sel[0]-r)+Math.abs(sel[1]-c)===1){const s=sel;sel=null;trySwap(s[0],s[1],r,c);return;}
   }
-  if(cell.b&&cell.b!=='rainbow'){sel=null;useMove();activateBooster(r,c);return;}
+  if(cell.b&&cell.b!=='choco'){sel=null;useMove();activateBooster(r,c);return;}
   sel=[r,c];renderBoard();
 }
 function useMove(){moves--;}
@@ -687,10 +698,10 @@ async function trySwap(r1,c1,r2,c2){
   const a=board[r1][c1],b=board[r2][c2];
   if(!a||!b||a.crate||b.crate)return;
   candyBusy=true;
-  [board[r1][c1],board[r2][c2]]=[b,a];renderBoard();await wait(140);
+  [board[r1][c1],board[r2][c2]]=[b,a];renderBoard();await wait(110);
   if(a.b||b.b){useMove();await resolveBoosterSwap(r2,c2,r1,c1);candyBusy=false;afterMove();return;}
   if(!findMatches().length){
-    [board[r1][c1],board[r2][c2]]=[a,b];renderBoard();await wait(140);candyBusy=false;return;
+    [board[r1][c1],board[r2][c2]]=[a,b];renderBoard();await wait(110);candyBusy=false;return;
   }
   useMove();await resolveBoard([r2,c2]);candyBusy=false;afterMove();
 }
@@ -719,7 +730,7 @@ function collectCells(set){
 }
 async function popAndRefill(set,keep){
   collectCells(set);
-  renderBoard(set);await wait(300);
+  renderBoard(set);await wait(240);
   set.forEach(k=>{if(keep&&k===keep)return;const[r,c]=k.split(',').map(Number);board[r][c]=null;});
   /* gravity per column segment */
   for(let c=0;c<8;c++){
@@ -731,41 +742,43 @@ async function popAndRefill(set,keep){
     }
     for(let r=7;r>=0;r--)if(mask[r][c]&&!board[r][c])board[r][c]=rndCandy();
   }
-  renderBoard(null,true);await wait(300);
+  renderBoard(null,true);await wait(240);
 }
 function boosterArea(r,c,type){
   const set=new Set();
-  if(type==='rocketH')for(let cc=0;cc<8;cc++)if(mask[r][cc])set.add(r+','+cc);
-  if(type==='rocketV')for(let rr=0;rr<8;rr++)if(mask[rr][c])set.add(rr+','+c);
-  if(type==='bomb')for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&mask[rr][cc])set.add(rr+','+cc);}
-  if(type==='heli'){
-    set.add(r+','+c);
-    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&mask[rr][cc])set.add(rr+','+cc);});
-    /* target: prefer crate/ice/grass */
-    let target=null;
-    for(let rr=0;rr<8&&!target;rr++)for(let cc=0;cc<8;cc++){const cell=board[rr][cc];if(cell&&(cell.crate||cell.ice||cell.grass)){target=[rr,cc];break;}}
-    if(!target)target=[Math.floor(Math.random()*8),Math.floor(Math.random()*8)];
-    set.add(target[0]+','+target[1]);
-  }
+  if(type==='stripedH')for(let cc=0;cc<8;cc++)if(mask[r][cc])set.add(r+','+cc);
+  if(type==='stripedV')for(let rr=0;rr<8;rr++)if(mask[rr][c])set.add(rr+','+c);
+  if(type==='wrapped')for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&mask[rr][cc])set.add(rr+','+cc);}
   return set;
+}
+function showPraise(text){
+  const ct=$('comboText');ct.textContent=text;
+  ct.style.display='flex';ct.style.animation='none';void ct.offsetWidth;ct.style.animation='';
+  clearTimeout(ct._t);ct._t=setTimeout(()=>ct.style.display='none',820);
+  if(navigator.vibrate)navigator.vibrate(40);
 }
 async function fireBooster(r,c,depth){
   const cell=board[r][c];if(!cell||!cell.b)return;
   const type=cell.b;cell.b=null;
-  if(type==='rainbow'){
-    const counts={};board.flat().forEach(x=>{if(x&&!x.crate)counts[x.c]=(counts[x.c]||0)+1;});
+  if(type==='choco'){
+    const counts={};board.flat().forEach(x=>{if(x&&!x.crate&&x.c>=0)counts[x.c]=(counts[x.c]||0)+1;});
     const color=Number(Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);
     const set=new Set([r+','+c]);
     board.forEach((row,rr)=>row.forEach((x,cc)=>{if(x&&x.c===color)set.add(rr+','+cc);}));
+    showPraise('מתוק!');
     await popAndRefill(set);return;
   }
-  const set=boosterArea(r,c,type);
-  /* chain other boosters caught in blast */
-  const chained=[];
-  set.forEach(k=>{const[rr,cc]=k.split(',').map(Number);const x=board[rr][cc];
-    if(x&&x.b&&!(rr===r&&cc===c))chained.push([rr,cc]);});
-  await popAndRefill(set);
-  for(const[rr,cc]of chained)if(board[rr][cc]&&board[rr][cc].b)await fireBooster(rr,cc,(depth||0)+1);
+  /* wrapped candy explodes twice, like the original */
+  const blasts=type==='wrapped'?2:1;
+  for(let blast=0;blast<blasts;blast++){
+    if(type==='wrapped')showPraise(blast===0?'בום!':'עוד בום!');
+    const set=boosterArea(r,c,type);
+    const chained=[];
+    set.forEach(k=>{const[rr,cc]=k.split(',').map(Number);const x=board[rr][cc];
+      if(x&&x.b&&!(rr===r&&cc===c))chained.push([rr,cc]);});
+    await popAndRefill(set);
+    for(const[rr,cc]of chained)if(board[rr][cc]&&board[rr][cc].b)await fireBooster(rr,cc,(depth||0)+1);
+  }
 }
 async function activateBooster(r,c){
   candyBusy=true;await fireBooster(r,c);await resolveBoard();candyBusy=false;afterMove();
@@ -773,34 +786,40 @@ async function activateBooster(r,c){
 async function resolveBoosterSwap(r1,c1,r2,c2){
   const a=board[r1][c1],b=board[r2][c2];
   if(a.b&&b.b){
-    if(a.b==='rainbow'&&b.b==='rainbow'){
+    if(a.b==='choco'&&b.b==='choco'){
       const set=new Set();board.forEach((row,rr)=>row.forEach((x,cc)=>{if(x)set.add(rr+','+cc);}));
       a.b=b.b=null;await popAndRefill(set);
-    }else if(a.b==='rainbow'||b.b==='rainbow'){
-      const other=a.b==='rainbow'?b:a,otherPos=a.b==='rainbow'?[r2,c2]:[r1,c1];
+    }else if(a.b==='choco'||b.b==='choco'){
+      const other=a.b==='choco'?b:a,chocoPos=a.b==='choco'?[r1,c1]:[r2,c2];
       const type=other.b,color=other.c;
-      board.forEach(row=>row.forEach(x=>{if(x&&x.c===color&&!x.crate)x.b=type;}));
-      a.b=b.b=null;
-      const spots=[];board.forEach((row,rr)=>row.forEach((x,cc)=>{if(x&&x.b===type)spots.push([rr,cc]);}));
+      /* every candy of that color becomes striped (random direction) and fires */
+      board.forEach(row=>row.forEach(x=>{if(x&&x.c===color&&!x.crate)
+        x.b=type.startsWith('striped')?(Math.random()<.5?'stripedH':'stripedV'):type;}));
+      board[chocoPos[0]][chocoPos[1]]=null;
+      showPraise('מדהים!');
+      const spots=[];board.forEach((row,rr)=>row.forEach((x,cc)=>{if(x&&x.b)spots.push([rr,cc]);}));
       for(const[rr,cc]of spots)if(board[rr][cc]&&board[rr][cc].b)await fireBooster(rr,cc);
-    }else if((a.b.startsWith('rocket')&&b.b==='bomb')||(b.b.startsWith('rocket')&&a.b==='bomb')){
+    }else if((a.b.startsWith('striped')&&b.b==='wrapped')||(b.b.startsWith('striped')&&a.b==='wrapped')){
       const set=new Set();
       for(let d=-1;d<=1;d++){for(let cc=0;cc<8;cc++)if(r1+d>=0&&r1+d<8&&mask[r1+d][cc])set.add((r1+d)+','+cc);
         for(let rr=0;rr<8;rr++)if(c1+d>=0&&c1+d<8&&mask[rr][c1+d])set.add(rr+','+(c1+d));}
+      a.b=b.b=null;showPraise('ענק!');await popAndRefill(set);
+    }else if(a.b.startsWith('striped')&&b.b.startsWith('striped')){
+      const set=new Set([...boosterArea(r1,c1,'stripedH'),...boosterArea(r1,c1,'stripedV')]);
       a.b=b.b=null;await popAndRefill(set);
-    }else if(a.b.startsWith('rocket')&&b.b.startsWith('rocket')){
-      const set=new Set([...boosterArea(r1,c1,'rocketH'),...boosterArea(r1,c1,'rocketV')]);
-      a.b=b.b=null;await popAndRefill(set);
-    }else if(a.b==='bomb'&&b.b==='bomb'){
-      const set=new Set();
-      for(let dr=-3;dr<=3;dr++)for(let dc=-3;dc<=3;dc++){const rr=r1+dr,cc=c1+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&mask[rr][cc])set.add(rr+','+cc);}
-      a.b=b.b=null;await popAndRefill(set);
-    }else{ /* heli + other: fly and fire there */
+    }else if(a.b==='wrapped'&&b.b==='wrapped'){
+      a.b=b.b=null;showPraise('בום כפול!');
+      for(let blast=0;blast<2;blast++){
+        const set=new Set();
+        for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){const rr=r1+dr,cc=c1+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&mask[rr][cc])set.add(rr+','+cc);}
+        await popAndRefill(set);
+      }
+    }else{
       await fireBooster(r1,c1);if(board[r2][c2]&&board[r2][c2].b)await fireBooster(r2,c2);
     }
   }else{
     const pos=a.b?[r1,c1]:[r2,c2],cell=a.b?a:b,other=a.b?b:a;
-    if(cell.b==='rainbow'){
+    if(cell.b==='choco'){
       const color=other.c,set=new Set([pos[0]+','+pos[1]]);
       board.forEach((row,rr)=>row.forEach((x,cc)=>{if(x&&x.c===color)set.add(rr+','+cc);}));
       cell.b=null;await popAndRefill(set);
@@ -823,12 +842,14 @@ async function resolveBoard(swapPos){
       }
     });
     combo++;score+=set.size*10*combo;
-    if(combo>=2){const ct=$('comboText');ct.textContent=combo>=4?'מדהים!':'קומבו ×'+combo;
-      ct.style.display='flex';ct.style.animation='none';void ct.offsetWidth;ct.style.animation='';
-      setTimeout(()=>ct.style.display='none',820);
-      if(navigator.vibrate)navigator.vibrate(40);}
+    const praise=['','מתוק!','טעים!','מדהים!','נפלא!','אגדי!'];
+    if(combo>=2)showPraise(praise[Math.min(combo,praise.length-1)]);
+    else if(keepBooster==='choco')showPraise('כדור שוקולד!');
+    else if(keepBooster==='wrapped')showPraise('עטוף!');
+    else if(keepBooster)showPraise('מפוספס!');
+    else if(set.size>=7)showPraise('מתוק!');
     await popAndRefill(set,keep);
-    if(keep){const[r,c]=keep.split(',').map(Number);board[r][c]={c:keepColor,b:keepBooster};renderBoard();await wait(200);}
+    if(keep){const[r,c]=keep.split(',').map(Number);board[r][c]={c:keepBooster==='choco'?-1:keepColor,b:keepBooster};renderBoard();await wait(170);}
     swapPos=null;
   }
   if(!hasMove()){toast('אין מהלכים — מערבבים את הלוח');let g=0;do{reshuffle(true);}while((findMatches().length||!hasMove())&&g++<80);renderBoard();}
