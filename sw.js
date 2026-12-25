@@ -1,4 +1,4 @@
-const CACHE = "lightning-path-v4";
+const CACHE = "lightning-path-v5";
 const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
   "icon-maskable-512.png", "assets/map-bg.webp", "assets/farmer.webp",
   "assets/candy-0.webp", "assets/candy-1.webp", "assets/candy-2.webp",
