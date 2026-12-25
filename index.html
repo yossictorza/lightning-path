@@ -274,40 +274,128 @@ function renderExplorer(){$('explorer').style.left=S.pos.x+'px';$('explorer').st
 function renderAll(){OBSTACLES.forEach(renderObstacle);renderExplorer();updateFog();renderTop();}
 renderAll();
 
-/* ---------- pan & tap ---------- */
+/* ---------- pan, pinch zoom & tap ---------- */
 let cam={x:0,y:0},scale=1;
+const MAX_SCALE=2.75;
+function minScale(){
+  /* allow zooming out until the whole expedition fits on screen */
+  return Math.min(viewport.clientWidth/WORLD.w,viewport.clientHeight/WORLD.h);
+}
+function clampScale(value){return Math.min(MAX_SCALE,Math.max(minScale(),value));}
 function clampCam(){
   const vw=viewport.clientWidth,vh=viewport.clientHeight;
-  cam.x=Math.min(0,Math.max(vw-WORLD.w*scale,cam.x));
-  cam.y=Math.min(0,Math.max(vh-WORLD.h*scale,cam.y));
+  const worldW=WORLD.w*scale,worldH=WORLD.h*scale;
+  cam.x=worldW<=vw?(vw-worldW)/2:Math.min(0,Math.max(vw-worldW,cam.x));
+  cam.y=worldH<=vh?(vh-worldH)/2:Math.min(0,Math.max(vh-worldH,cam.y));
   world.style.transform='translate('+cam.x+'px,'+cam.y+'px) scale('+scale+')';
 }
-function fitScale(){scale=Math.max(viewport.clientWidth/WORLD.w,0.42);clampCam();}
+function fitScale(){scale=clampScale(Math.max(viewport.clientWidth/WORLD.w,0.42));clampCam();}
 function centerOn(x,y,animate){
   cam.x=viewport.clientWidth/2-x*scale;cam.y=viewport.clientHeight/2-y*scale;
   if(animate){world.style.transition='transform .8s ease';setTimeout(()=>world.style.transition='',850);}
   clampCam();
 }
+function viewportPoint(clientX,clientY){
+  const rect=viewport.getBoundingClientRect();
+  return {x:clientX-rect.left,y:clientY-rect.top};
+}
+function zoomAt(clientX,clientY,nextScale){
+  const point=viewportPoint(clientX,clientY);
+  const worldX=(point.x-cam.x)/scale,worldY=(point.y-cam.y)/scale;
+  scale=clampScale(nextScale);
+  cam.x=point.x-worldX*scale;cam.y=point.y-worldY*scale;
+  clampCam();
+}
 fitScale();centerOn(S.pos.x,S.pos.y-160);
-addEventListener('resize',fitScale);
+addEventListener('resize',()=>{scale=clampScale(scale);clampCam();});
 
-let drag=null;
-viewport.addEventListener('pointerdown',e=>{drag={sx:e.clientX,sy:e.clientY,cx:cam.x,cy:cam.y,moved:false};viewport.setPointerCapture(e.pointerId);});
+const activePointers=new Map();
+let drag=null,pinch=null;
+function pointerPair(){
+  const points=[...activePointers.values()];
+  return points.length>=2?points.slice(0,2):null;
+}
+function startPinch(){
+  const pair=pointerPair();if(!pair)return;
+  const midX=(pair[0].x+pair[1].x)/2,midY=(pair[0].y+pair[1].y)/2;
+  const point=viewportPoint(midX,midY);
+  pinch={
+    startDistance:Math.max(1,Math.hypot(pair[0].x-pair[1].x,pair[0].y-pair[1].y)),
+    startScale:scale,
+    worldX:(point.x-cam.x)/scale,
+    worldY:(point.y-cam.y)/scale
+  };
+  drag=null;
+}
+function updatePinch(){
+  const pair=pointerPair();if(!pair||!pinch)return;
+  const midX=(pair[0].x+pair[1].x)/2,midY=(pair[0].y+pair[1].y)/2;
+  const point=viewportPoint(midX,midY);
+  const distance=Math.max(1,Math.hypot(pair[0].x-pair[1].x,pair[0].y-pair[1].y));
+  scale=clampScale(pinch.startScale*distance/pinch.startDistance);
+  /* keep the world point originally between the fingers under their midpoint;
+     this combines pinch zoom with two-finger panning */
+  cam.x=point.x-pinch.worldX*scale;
+  cam.y=point.y-pinch.worldY*scale;
+  clampCam();
+}
+viewport.addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('#bubble'))return;
+  world.style.transition='';
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{viewport.setPointerCapture(e.pointerId);}catch(_){}
+  if(activePointers.size===1){
+    drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,cx:cam.x,cy:cam.y,moved:false};
+  }else if(activePointers.size===2){
+    startPinch();
+  }
+});
 viewport.addEventListener('pointermove',e=>{
-  if(!drag)return;
+  if(!activePointers.has(e.pointerId))return;
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activePointers.size>=2){updatePinch();return;}
+  if(!drag||drag.id!==e.pointerId)return;
   const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   if(Math.hypot(dx,dy)>9)drag.moved=true;
   if(drag.moved){cam.x=drag.cx+dx;cam.y=drag.cy+dy;clampCam();}
 });
-viewport.addEventListener('pointerup',e=>{
-  if(!drag)return;const wasDrag=drag.moved;drag=null;
-  if(wasDrag)return;
-  const wx=(e.clientX-cam.x)/scale,wy=(e.clientY-cam.y)/scale;
+function finishPointer(e,allowTap){
+  if(!activePointers.has(e.pointerId))return;
+  const wasPinching=!!pinch||activePointers.size>1;
+  const finishedDrag=drag&&drag.id===e.pointerId?drag:null;
+  activePointers.delete(e.pointerId);
+
+  if(activePointers.size>=2){
+    startPinch();
+    return;
+  }
+  pinch=null;
+
+  if(activePointers.size===1){
+    /* One finger remains after a pinch: continue panning from here without
+       a jump, and do not turn its eventual release into an obstacle tap. */
+    const [id,point]=[...activePointers.entries()][0];
+    drag={id,sx:point.x,sy:point.y,cx:cam.x,cy:cam.y,moved:true};
+    return;
+  }
+
+  drag=null;
+  if(!allowTap||wasPinching||!finishedDrag||finishedDrag.moved)return;
+  const point=viewportPoint(e.clientX,e.clientY);
+  const wx=(point.x-cam.x)/scale,wy=(point.y-cam.y)/scale;
   /* nearest obstacle within reach */
   let best=null,bd=1e9;
   OBSTACLES.forEach(o=>{if(S.cleared[o.id])return;const d=Math.hypot(o.x-wx,o.y-o.size*0.42-wy);if(d<bd){bd=d;best=o;}});
   if(best&&bd<best.size*0.62)selectObstacle(best);else hideBubble();
-});
+}
+viewport.addEventListener('pointerup',e=>finishPointer(e,true));
+viewport.addEventListener('pointercancel',e=>finishPointer(e,false));
+viewport.addEventListener('wheel',e=>{
+  e.preventDefault();
+  world.style.transition='';
+  const delta=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*viewport.clientHeight:e.deltaY;
+  zoomAt(e.clientX,e.clientY,scale*Math.exp(-delta*0.0015));
+},{passive:false});
 
 /* ---------- clearing ---------- */
 let selected=null,busy=false;
